@@ -1,0 +1,18 @@
+export const images = {
+  menuBar: require('../assets/Images/menu.png'),
+  groceries: require('../assets/Images/trolley.png'),
+  furniture: require('../assets/Images/furniture.png'),
+  beauty: require('../assets/Images/beauty.png'),
+  fragrances: require('../assets/Images/fragrances.png'),
+  search: require('../assets/Images/pink_search.png'),
+  card: require('../assets/Images/add_to_card.png'),
+  star: require('../assets/Images/ratingStar.png'),
+  back: require('../assets/Images/back.png'),
+  like: require('../assets/Images/like.png'),
+  heart: require('../assets/Images/heart.png'),
+  minus: require('../assets/Images/minus.png'),
+  plus: require('../assets/Images/plus.png'),
+  halfStar: require('../assets/Images/rating.png'),
+  nullStar: require('../assets/Images/nullstar.png'),
+  love: require('../assets/Images/love.png'),
+};
