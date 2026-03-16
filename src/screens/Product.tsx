@@ -75,7 +75,6 @@ const Product = ({ navigation }: any) => {
     try {
       const response = await fetch('https://dummyjson.com/products');
       const json = await response.json();
-      console.log('json', json);
       setData(json.products);
       console.log(json);
       setLoading(false);
@@ -552,8 +551,9 @@ const styles = StyleSheet.create({
   },
   cardPriceText: { fontWeight: 500, fontSize: rf(14) },
   categoryText: {
+    fontFamily: 'Poppins-Bold',
     fontSize: rf(16),
-    fontWeight: 900,
+    // fontWeight: 900,
     marginTop: rh(27),
     position: 'absolute',
     top: 30,
