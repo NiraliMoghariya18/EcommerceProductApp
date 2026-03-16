@@ -1,11 +1,14 @@
 import StackNavigation from './src/navigation/StackNavigator';
 import { NavigationContainer } from '@react-navigation/native';
+import { ThemeProvider } from './src/utils/themeContext';
 
 function App() {
   return (
-    <NavigationContainer>
-      <StackNavigation />
-    </NavigationContainer>
+    <ThemeProvider>
+      <NavigationContainer>
+        <StackNavigation />
+      </NavigationContainer>
+    </ThemeProvider>
   );
 }
 

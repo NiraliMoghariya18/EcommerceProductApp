@@ -7,12 +7,14 @@ import {
   FlatList,
   ActivityIndicator,
   TextInput,
+  useColorScheme,
 } from 'react-native';
 import { images } from '../utils/image';
 import { rf, rh, rw } from '../utils/responsive';
 import { ScrollView, Text } from 'react-native-gesture-handler';
 import { items } from './ProductDetails';
-
+import { LightTheme, DarkTheme } from '../utils/colors';
+import { useTheme } from '../utils/themeContext';
 interface price {
   id: number;
   value: number;
@@ -27,6 +29,10 @@ const Product = ({ navigation }: any) => {
   const [inputText, setInputText] = useState<string>('');
   const [priceFilter, setPriceFilter] = useState<string | null>('All');
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const colorScheme = useColorScheme();
+  // const theme =
+  //   colorScheme === 'light' ? LightTheme.primary : DarkTheme.primary;
+  const { theme } = useTheme();
 
   const price: price[] = [
     {
@@ -146,8 +152,10 @@ const Product = ({ navigation }: any) => {
   }, [category, inputText, data, priceFilter]);
 
   return (
-    <View style={styles.container}>
-      <Text style={[styles.categoryText]}>{category}</Text>
+    <View style={[styles.container, { backgroundColor: theme.primary }]}>
+      <Text style={[styles.categoryText, { color: theme.fontColor }]}>
+        {category}
+      </Text>
       {drawerVisible && (
         <View style={styles.menuView}>
           <TouchableOpacity
@@ -244,7 +252,7 @@ const Product = ({ navigation }: any) => {
                               color:
                                 priceFilter === item.label
                                   ? '#E0738B'
-                                  : '#77838F',
+                                  : theme.priceText,
                             },
                           ]}
                         >
@@ -265,7 +273,9 @@ const Product = ({ navigation }: any) => {
                             styles.priceAllText,
                             {
                               color:
-                                priceFilter === 'All' ? '#E0738B' : '#77838F',
+                                priceFilter === 'All'
+                                  ? '#E0738B'
+                                  : theme.priceText,
                             },
                           ]}
                         >
@@ -337,7 +347,9 @@ const Product = ({ navigation }: any) => {
                   showsHorizontalScrollIndicator={false}
                   scrollEnabled
                 />
-                <Text style={styles.recommendedLabel}>
+                <Text
+                  style={[styles.recommendedLabel, { color: theme.fontColor }]}
+                >
                   Recommended Products
                 </Text>
                 <View style={styles.flex}>
@@ -388,7 +400,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    // backgroundColor: '#FFFFFF',
   },
   viewAllButton: {
     borderRadius: rw(9),
